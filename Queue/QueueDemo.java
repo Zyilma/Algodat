@@ -1,4 +1,3 @@
-// Queue demo: basic operations and slot reuse (circular)
 public class QueueDemo {
     public static void main(String[] args) {
         System.out.println("=== QUEUE (circular, capacity 5) ===");
