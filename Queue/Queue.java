@@ -1,10 +1,8 @@
-// Queue (FIFO) using a circular array.
-// With the modulo operator, the empty front slot can be used again.
 public class Queue {
     private int[] data;
-    private int front = 0;  // index of the frontmost element
-    private int rear = -1;  // index of the rearmost element
-    private int count = 0;  // number of elements now
+    private int front = 0;
+    private int rear = -1;
+    private int count = 0;
 
     public Queue(int capacity) {
         data = new int[capacity];
@@ -48,7 +46,6 @@ public class Queue {
         return count;
     }
 
-    // Print the contents of the queue from front to back
     public void print() {
         System.out.print("Queue (front -> back): ");
         if (isEmpty()) {
