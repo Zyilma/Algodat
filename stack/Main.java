@@ -1,4 +1,3 @@
-// Program utama: demo Stack (kurung, infix -> postfix, hitung) dan Queue
 public class Main {
     public static void main(String[] args) {
 
