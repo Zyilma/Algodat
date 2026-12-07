@@ -1,10 +1,8 @@
-// Queue (FIFO) memakai circular array.
-// Dengan operator %, posisi kosong di depan bisa dipakai lagi.
 public class Queue {
     private int[] data;
-    private int front = 0;    // indeks elemen paling depan
-    private int rear = -1;    // indeks elemen paling belakang
-    private int count = 0;    // jumlah elemen sekarang
+    private int front = 0; 
+    private int rear = -1;    
+    private int count = 0;   
 
     public Queue(int capacity) {
         data = new int[capacity];
@@ -48,7 +46,6 @@ public class Queue {
         return count;
     }
 
-    // cetak isi queue dari depan ke belakang
     public void print() {
         System.out.print("Queue (depan -> belakang): ");
         if (isEmpty()) {
