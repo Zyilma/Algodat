@@ -1,4 +1,3 @@
-// Cek apakah kurung ( ) [ ] { } seimbang
 public class ParenthesisChecker {
 
     public static boolean check(String expr) {
@@ -8,14 +7,14 @@ public class ParenthesisChecker {
             char c = expr.charAt(i);
 
             if (c == '(' || c == '[' || c == '{') {
-                s.push(c);                       // kurung buka -> masuk stack
+                s.push(c);          
             } else if (c == ')' || c == ']' || c == '}') {
-                if (s.isEmpty()) return false;   // tidak ada pasangan
+                if (s.isEmpty()) return false; 
                 char open = (char) s.pop();
                 if (!cocok(open, c)) return false;
             }
         }
-        return s.isEmpty();                      // seimbang kalau stack kosong
+        return s.isEmpty();               
     }
 
     private static boolean cocok(char open, char close) {
