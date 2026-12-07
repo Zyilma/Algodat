@@ -1,9 +1,6 @@
-// Stack (LIFO) memakai array.
-// Isinya int. Operator (+ - * /) disimpan sebagai kode karakternya,
-// jadi satu stack bisa dipakai untuk angka maupun operator.
 public class Stack {
     private int[] data;
-    private int top = -1;   // indeks elemen paling atas
+    private int top = -1;  
 
     public Stack(int capacity) {
         data = new int[capacity];
