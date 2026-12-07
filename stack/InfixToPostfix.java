@@ -1,12 +1,9 @@
-// Mengubah infix menjadi postfix
-// Contoh: 3 + 4 * 2  ->  3 4 2 * +
 public class InfixToPostfix {
 
-    // makin besar angkanya, makin tinggi prioritasnya
     private static int priority(char op) {
         if (op == '*' || op == '/' || op == '%') return 2;
         if (op == '+' || op == '-') return 1;
-        return 0;   // untuk "("
+        return 0;
     }
 
     private static boolean isOperator(char c) {
@@ -23,7 +20,6 @@ public class InfixToPostfix {
             if (c == ' ') {
                 continue;
             } else if (Character.isDigit(c)) {
-                // baca angka sampai habis (bisa lebih dari 1 digit)
                 while (i < infix.length() && Character.isDigit(infix.charAt(i))) {
                     result += infix.charAt(i);
                     i++;
@@ -33,13 +29,11 @@ public class InfixToPostfix {
             } else if (c == '(') {
                 s.push(c);
             } else if (c == ')') {
-                // pop sampai ketemu kurung buka
                 while (!s.isEmpty() && s.peek() != '(') {
                     result += (char) s.pop() + " ";
                 }
-                s.pop();   // buang "("
+                s.pop();
             } else if (isOperator(c)) {
-                // pop operator yang prioritasnya >= operator ini
                 while (!s.isEmpty() && priority((char) s.peek()) >= priority(c)) {
                     result += (char) s.pop() + " ";
                 }
@@ -47,7 +41,6 @@ public class InfixToPostfix {
             }
         }
 
-        // keluarkan sisa operator
         while (!s.isEmpty()) {
             result += (char) s.pop() + " ";
         }
