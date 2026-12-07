@@ -1,5 +1,3 @@
-// Menghitung hasil ekspresi postfix
-// Contoh: "3 4 2 * +"  ->  11
 public class PostfixEvaluator {
 
     public static int evaluate(String postfix) {
@@ -11,7 +9,6 @@ public class PostfixEvaluator {
             if (c == ' ') {
                 continue;
             } else if (Character.isDigit(c)) {
-                // baca angka sampai habis, lalu push
                 int num = 0;
                 while (i < postfix.length() && Character.isDigit(postfix.charAt(i))) {
                     num = num * 10 + (postfix.charAt(i) - '0');
@@ -20,9 +17,8 @@ public class PostfixEvaluator {
                 i--;
                 s.push(num);
             } else {
-                // operator -> ambil 2 angka, hitung, push hasilnya
-                int b = s.pop();   // angka kanan
-                int a = s.pop();   // angka kiri
+                int b = s.pop();
+                int a = s.pop();
                 if (c == '+') s.push(a + b);
                 else if (c == '-') s.push(a - b);
                 else if (c == '*') s.push(a * b);
